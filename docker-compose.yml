@@ -1,0 +1,14 @@
+services:
+  jmeter:
+    build:
+      context: .
+      args:
+        JMETER_VERSION: "5.6.3"
+    image: custom-jmeter:latest
+    container_name: jmeter-runner
+    volumes:
+      - ./tests:/jmeter/tests
+      - ./results:/jmeter/results
+      - ./data:/jmeter/data
+      - ./plugins:/opt/jmeter/custom-plugins
+    command: ["-Jsearch_paths=/opt/jmeter/custom-plugins", "-n", "-t", "/jmeter/tests/sample.jmx", "-l", "/jmeter/results/result.jtl", "-e", "-o", "/jmeter/results/html-report"]
